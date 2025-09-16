@@ -1,0 +1,35 @@
+{%extends 'base.html' %}
+{% block head %}
+<h1>Sandra</h1>
+{% endblock %}
+
+{% block body %}
+<div class="task">
+    <h1>Task Master</h1>
+    <table style="border: 1px solid black;">
+        <tr><th style="border: 1px solid black;">Task</th>
+            <th style="border: 1px solid black;">added</th>
+            <th style="border: 1px solid black;">actions</th>
+        </tr>
+        {% for task in tasks %}
+            <tr>
+                <td>{{  task.content }}</td>
+                <td style="border: 1px solid black;">{{task.date_created.date()}}</td>
+                <td style="border: 1px solid black;"></td>
+                <td style="border: 1px solid black;">
+                    <a href="delete">delete</a>
+                    <br>
+                    <a href="update">update</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+    <FORM action="/" method="POST">
+        <input type="text" name="content" id="content">
+        <input type="submit" value="add task">
+    </FORM>
+
+</div>
+
+
+{% endblock %}
